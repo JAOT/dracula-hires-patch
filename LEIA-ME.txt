@@ -1,0 +1,91 @@
+Dracula (1997) - Patch de alta resolucao para as batalhas
+==========================================================
+
+O QUE FAZ
+- Durante as batalhas, o jogo passa a desenhar o mapa em alta resolucao
+  (por exemplo 2560x1440), mostrando muito mais terreno de uma vez.
+  Original: 12 x 12 tiles visiveis. Com 2560x1440: 60 x 36 tiles
+  (cerca de metade da largura do mapa e 15x mais area).
+- Os menus, o mapa estrategico, o conselho e os videos continuam a
+  640x480; o cnc-ddraw amplia-os para a janela.
+- O jogo muda de resolucao sozinho ao entrar e sair da batalha.
+
+FICHEIROS
+- Dracula_2560x1440.exe  -> batalha a 2560x1440 (maximo de terreno, unidades pequenas)
+- Dracula_1920x1080.exe  -> batalha a 1920x1080 (meio-termo, ampliado 1.33x num ecra 2K)
+- Dracula_1280x720.exe   -> batalha a 1280x720 (ampliado exatamente 2x num ecra 2K, pixeis nitidos)
+- ddraw.ini              -> a tua configuracao do cnc-ddraw, com a janela a 2560x1440
+- patch_dracula.py       -> o patcher, para gerar outra resolucao (precisa de Python 3)
+
+INSTALACAO
+1. Faz uma copia de seguranca da pasta do jogo (sobretudo Dracula.exe e ddraw.ini).
+2. Copia o .exe que quiseres para a pasta do jogo. Podes renomea-lo para
+   Dracula.exe ou usa-lo com o nome que tem.
+3. Substitui o ddraw.ini pelo que vem aqui (ou altera so estas linhas
+   na seccao [ddraw]: width=2560, height=1440, maintas=true).
+4. Inicia o jogo como de costume. Continua a precisar do CD (ou da imagem
+   do CD montada), tal como o original.
+
+OUTRA RESOLUCAO
+  python patch_dracula.py Dracula.exe Dracula_custom.exe LARGURA ALTURA
+LARGURA-160 e ALTURA tem de ser multiplos de 40 (ex.: 1600x880, 1680x1040,
+3440x1440, 3840x2160). Maximo: 4560 de largura e 4400 de altura.
+Todas as correcoes e extras deste patch (retangulo de selecao, F9/F11,
+aviso de pausa centrado, sem rastos do cursor) sao aplicadas a qualquer
+resolucao. Usa sempre o Dracula.exe original como entrada: o patcher recusa
+um ficheiro que ja tenha o patch.
+Para monitores cuja resolucao nao e multipla de 40 (ex.: 1600x900), escolhe a
+mais proxima (1600x880): o cnc-ddraw ajusta a imagem a janela.
+
+EXTRAS DO PATCH
+- F9 ou F11 pausam/retomam a batalha (como a tecla Pause/Break, que muitos
+  teclados ja nao tem).
+- O aviso de pausa aparece centrado no ecra.
+- A zona preta por baixo do painel da esquerda e limpa a cada frame, para o
+  cursor nao deixar rastos quando o mapa desliza no canto inferior esquerdo.
+
+LIMITACOES CONHECIDAS
+- O painel da esquerda continua com 480 px de altura; por baixo fica preto.
+- Testado em Wine com o cnc-ddraw: menu, batalha, scroll, minimapa,
+  selecao e movimento de tropas, combate, gravar jogo, sair e voltar a batalha.
+  O mapa estrategico e o fim de uma campanha nao foram testados.
+
+EDITOR DE SAVES (dracula_save_editor.py)
+- Precisa de Python 3 (no Windows, o instalador de python.org ja traz o tkinter).
+- Duplo clique no ficheiro, ou na linha de comandos:
+    python dracula_save_editor.py
+  Abre uma janela: escolhes o save (pasta Saves do jogo, ficheiros .0),
+  alteras Ouro / Madeira / Comida / Populacao e carregas em Gravar.
+- Tambem mostra os 12 condados: quem os controla, tropas, inimigos,
+  edificios e producao.
+- Na primeira gravacao o original fica guardado como <nome>.bak.
+- Linha de comandos, sem janela:
+    python dracula_save_editor.py Saves\Save1.0 --info
+    python dracula_save_editor.py Saves\Save1.0 --gold 5000 --food 2000
+- Testado: o jogo carrega o save alterado e os valores continuam a
+  evoluir normalmente nas semanas seguintes.
+- Tambem altera os niveis de tecnologia (os mesmos que os codigos
+  STRONGERSTEEL e BETTERBRICKS sobem), que desbloqueiam unidades no treino.
+- Nota: a fonte do jogo faz o 3 parecer um 9 (ex.: "+35" parece "+95").
+
+CODIGOS DE BATOTA (originais do jogo)
+Como usar: numa batalha, pausa o jogo (Pause/Break, ou F9/F11 com este patch),
+carrega em Espaco (limpa o que tiver sido escrito antes) e escreve o codigo.
+Ouve-se um som quando e aceite. Entre codigos, espera um segundo e carrega
+outra vez em Espaco. Volta a carregar em F9/F11 para continuar.
+
+  LETTHEREBELIGHT        revela o mapa inteiro                         (testado)
+  SHATTERTHEFOG          todas as unidades veem muito mais longe       (testado)
+  ARMAGEDDON             mata todos os inimigos -> vitoria imediata    (testado)
+  STRONGERSTEEL          +1 nivel de tecnologia (max. 5)               (testado)
+  BETTERBRICKS           +1 nivel de tecnologia (max. 4)               (testado)
+                         (os dois juntos desbloquearam 2 unidades novas no treino)
+  SKILLCOMESBYAGE        as tuas tropas na batalha ficam com experiencia maxima
+  TIMEISOFESSENCE        unidades mais rapidas
+  NIGHTOFTHELIVINGDEAD   ressuscita as tuas unidades mortas na batalha
+  ARTILLERYCOMESINHANDY  transforma alguns tipos das tuas unidades em artilharia
+  KAMIKAZE               CUIDADO: mata as TUAS tropas da batalha!
+  IAMIMMORTAL            so serve para te proteger do KAMIKAZE
+  PERSIMONSSON           easter egg: gravacao e "factos" sobre o Per, da equipa
+
+Os que nao dizem "testado" foram lidos do codigo do jogo, mas nao experimentados.

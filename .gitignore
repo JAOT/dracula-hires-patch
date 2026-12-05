@@ -1,0 +1,4 @@
+*.exe
+*.EXE
+*.bak
+__pycache__/
