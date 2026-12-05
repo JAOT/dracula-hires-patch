@@ -11,6 +11,9 @@ O QUE FAZ
 - O jogo muda de resolucao sozinho ao entrar e sair da batalha.
 
 FICHEIROS
+(No repositorio GitHub os .exe nao sao incluidos, por serem o executavel
+ original modificado. Gera-os a partir do teu Dracula.exe:
+   python patch_dracula.py Dracula.exe Dracula_1920x1080.exe 1920 1080 )
 - Dracula_2560x1440.exe  -> batalha a 2560x1440 (maximo de terreno, unidades pequenas)
 - Dracula_1920x1080.exe  -> batalha a 1920x1080 (meio-termo, ampliado 1.33x num ecra 2K)
 - Dracula_1280x720.exe   -> batalha a 1280x720 (ampliado exatamente 2x num ecra 2K, pixeis nitidos)
